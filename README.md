@@ -13,9 +13,14 @@ a Parivox agent can delegate to you.
 | Agent | Transport | Model / search |
 |---|---|---|
 | [`research-specialist-sdk`](agents/research-specialist-sdk) | `a2a-sdk[http-server]` | OpenAI web search |
+| [`harbor-parts-supply`](agents/harbor-parts-supply) | `a2a-sdk[http-server]` | None: a fixed, fictional parts catalog |
 | `research-specialist-starlette` *(planned)* | plain Starlette + `sse-starlette` | Gemini grounding |
 
-The two are implemented independently on purpose. A client that works against both is
+`harbor-parts-supply` is a different kind of delegate: a *task* specialist that answers
+for its own business (a supplier quoting a part) rather than researching a question. It
+is the supplier in the A2A demo on [demo.parivox.net](https://demo.parivox.net).
+
+The two research specialists are implemented independently on purpose. A client that works against both is
 exercising the protocol, not a shared library.
 
 ## Writing your own

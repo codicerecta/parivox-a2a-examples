@@ -24,3 +24,14 @@ services:
       # purpose — a card that claims to be fast and is not is exactly the case
       # worth being able to reproduce.
       TYPICAL_DURATION_SECONDS: "${TYPICAL_DURATION_SECONDS:-}"
+
+  harbor-parts-supply:
+    build: ./agents/harbor-parts-supply
+    ports:
+      - "${HARBOR_HOST_PORT:-8081}:8080"
+    environment:
+      A2A_ALLOW_ANONYMOUS: "1"
+      # Must track the published port; see the note on research-specialist-sdk.
+      PUBLIC_URL: "http://localhost:${HARBOR_HOST_PORT:-8081}/"
+      # Pause before each progress step. 0 answers at once.
+      STEP_DELAY_SECONDS: "${STEP_DELAY_SECONDS:-4}"
