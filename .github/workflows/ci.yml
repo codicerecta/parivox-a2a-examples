@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        agent: [research-specialist-sdk]
+        agent: [research-specialist-sdk, harbor-parts-supply]
     steps:
       - uses: actions/checkout@v6
 
@@ -52,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        agent: [research-specialist-sdk]
+        agent: [research-specialist-sdk, harbor-parts-supply]
     steps:
       - uses: actions/checkout@v6
 
@@ -68,6 +68,7 @@ jobs:
           set -euo pipefail
           docker run -d --name sut -p 8080:8080 \
             -e A2A_ALLOW_ANONYMOUS=1 \
+            -e STEP_DELAY_SECONDS=0 \
             ${{ matrix.agent }}:ci
           for _ in $(seq 1 30); do
             if curl -sf http://localhost:8080/healthz >/dev/null; then

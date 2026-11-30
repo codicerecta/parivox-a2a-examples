@@ -1,0 +1,4 @@
+# Pinned exactly, matching research-specialist-sdk. Deployed as a single replica
+# (a2a-python #1135), so transport behaviour must not float.
+a2a-sdk[http-server]==1.2.2
+uvicorn==0.54.0
